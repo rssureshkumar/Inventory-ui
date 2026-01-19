@@ -1,0 +1,20 @@
+
+<!DOCTYPE html><html><body>
+<h2>Inventory</h2>
+<input id="n" placeholder="name"><input id="p" placeholder="price">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+<script>
+async function load(){
+ const r=await fetch("/api/products"); const d=await r.json();
+ list.innerHTML=d.map(x=>`<li>${x.name} ${x.price}
+ <button onclick="del(${x.id})">X</button></li>`).join("");
+}
+async function add(){
+ await fetch("/api/products",{method:"POST",headers:{"Content-Type":"application/json"},
+ body:JSON.stringify({name:n.value,price:p.value})}); load();
+}
+async function del(id){ await fetch("/api/products/"+id,{method:"DELETE"}); load(); }
+load();
+</script>
+</body></html>
